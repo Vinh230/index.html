@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Viet Cuisine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #C0392B;
+      --red-dark: #922b21;
+      --brown: #6B3A2A;
+      --brown-light: #8B5E3C;
+      --black: #0f0d0c;
+      --yellow: #E8B84B;
+      --yellow-light: #f5d78e;
+      --cream: #fdf6ec;
+      --text-light: #c9b99a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(15,13,12,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(232,184,75,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--yellow);
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--red); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-cta {
+      background: var(--red);
+      color: white !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--red-dark); color: white !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(192,57,43,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 20% 80%, rgba(107,58,42,0.25) 0%, transparent 60%),
+        linear-gradient(160deg, #0f0d0c 0%, #1a0e09 50%, #0f0d0c 100%);
+    }
+
+    /* Decorative pattern */
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8B84B' fill-opacity='1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-deco-line {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(to bottom, transparent, var(--yellow), var(--red), transparent);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border: 1px solid rgba(232,184,75,0.4);
+      padding: 0.4rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+      padding: 0.9rem 2.5rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--yellow);
+      padding: 0.9rem 2.5rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--yellow);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { background: var(--yellow); color: var(--black); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: var(--text-light); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--yellow), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 8rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--brown) 0%, #3d1f14 100%);
+      position: relative; overflow: hidden;
+    }
+    .about-img-frame::before {
+      content: '🍜'; font-size: 8rem;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      opacity: 0.3;
+    }
+    .about-img-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,13,12,0.7) 0%, transparent 50%);
+    }
+    .about-accent {
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 120px; height: 120px;
+      border: 2px solid var(--yellow);
+      opacity: 0.5;
+    }
+    .about-accent-2 {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 80px; height: 80px;
+      background: var(--red);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title span { color: var(--yellow); font-style: italic; }
+
+    .about-text {
+      color: var(--text-light);
+      line-height: 1.9;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.5rem;
+    }
+    .stat { border-left: 2px solid var(--yellow); padding-left: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--yellow);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-light); letter-spacing: 1px; }
+
+    /* MENU */
+    #menu {
+      padding: 8rem 4rem;
+      background: linear-gradient(to bottom, var(--black), #150d08, var(--black));
+    }
+
+    .menu-header { text-align: center; margin-bottom: 4rem; }
+
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0; margin-bottom: 3rem;
+      border: 1px solid rgba(232,184,75,0.2);
+      width: fit-content; margin-left: auto; margin-right: auto;
+    }
+    .tab {
+      padding: 0.7rem 2rem;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; color: var(--text-light);
+      background: transparent; border: none;
+      transition: all 0.3s;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .tab.active, .tab:hover { background: var(--red); color: white; }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .menu-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(232,184,75,0.1);
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--red), var(--yellow));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .menu-card:hover { border-color: rgba(232,184,75,0.3); transform: translateY(-4px); }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--cream);
+    }
+    .menu-price {
+      font-size: 1.1rem; color: var(--yellow);
+      font-weight: 600;
+    }
+    .menu-item-desc {
+      font-size: 0.85rem; color: var(--text-light); line-height: 1.7;
+    }
+    .menu-badge {
+      display: inline-block;
+      font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase;
+      background: rgba(192,57,43,0.2); color: var(--red);
+      border: 1px solid rgba(192,57,43,0.3);
+      padding: 0.2rem 0.6rem; margin-top: 0.8rem;
+    }
+
+    /* GALLERY */
+    #gallery {
+      padding: 8rem 4rem;
+    }
+    .gallery-header { text-align: center; margin-bottom: 4rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 0.75rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .gallery-item {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.5s;
+    }
+    .gallery-item:nth-child(1) .gallery-placeholder { background: linear-gradient(135deg, #3d1a0f, #6b2c18); font-size: 5rem; }
+    .gallery-item:nth-child(2) .gallery-placeholder { background: linear-gradient(135deg, #1a0e06, #3a1a08); }
+    .gallery-item:nth-child(3) .gallery-placeholder { background: linear-gradient(135deg, #2a1208, #5a2510); }
+    .gallery-item:nth-child(4) .gallery-placeholder { background: linear-gradient(135deg, #150a04, #3d2010); }
+    .gallery-item:nth-child(5) .gallery-placeholder { background: linear-gradient(135deg, #1e0c06, #4a1e0c); }
+
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(192,57,43,0.7);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-caption {
+      font-size: 0.7rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem;
+    }
+
+    /* RESERVATIONS */
+    #reservations {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, #0f0d0c 0%, #1a0a05 50%, #0f0d0c 100%);
+    }
+
+    .res-container {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .res-info h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .res-info p { color: var(--text-light); line-height: 1.8; margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .res-details { display: flex; flex-direction: column; gap: 1rem; }
+    .res-detail { display: flex; align-items: center; gap: 1rem; }
+    .res-icon { width: 40px; height: 40px; background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .res-detail-text { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+    .res-detail-text strong { color: var(--cream); display: block; margin-bottom: 0.1rem; }
+
+    .res-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(232,184,75,0.15);
+      color: var(--cream);
+      padding: 0.85rem 1rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--yellow);
+    }
+    .form-group select option { background: #1a0e09; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* FOOTER */
+    footer {
+      background: #080605;
+      padding: 4rem;
+      border-top: 1px solid rgba(232,184,75,0.1);
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--yellow); margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-tagline { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; max-width: 280px; }
+
+    .footer-col h4 {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .footer-col ul a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 3rem auto 0;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: rgba(201,185,154,0.4);
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--red), var(--yellow));
+      margin: 1rem 0 2rem;
+    }
+    .center .section-divider { margin: 1rem auto 2rem; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      #menu { padding: 5rem 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      #gallery { padding: 5rem 1.5rem; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      #reservations { padding: 5rem 1.5rem; }
+      .res-container { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 3rem 1.5rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Viet <span>Cuisine</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reservations" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-deco-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Authentic Vietnamese Bistro</div>
+    <h1>Viet <em>Cuisine</em></h1>
+    <p class="hero-subtitle">Where Tradition Meets Taste</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#reservations" class="btn-outline">Reserve a Table</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-img-frame"></div>
+    <div class="about-accent"></div>
+    <div class="about-accent-2"></div>
+  </div>
+  <div class="about-copy">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">A Taste of <span>Vietnam</span> in Every Bite</h2>
+    <div class="section-divider"></div>
+    <p class="about-text">
+      Born from a love of Vietnamese home cooking, Viet Cuisine brings the soulful flavors of Hanoi and Saigon to your table. We use family recipes passed down through generations, crafted with the freshest ingredients sourced locally and imported directly from Vietnam.
+    </p>
+    <p class="about-text">
+      Every bowl of pho, every banh mi, every carefully rolled fresh spring roll is an invitation to experience the depth and warmth of Vietnamese culinary tradition — a cuisine defined by balance, fragrance, and vibrant flavor.
+    </p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of Tradition</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Dishes on Menu</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Authentic Recipes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header center">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">Our <span>Menu</span></h2>
+    <div class="section-divider" style="margin: 1rem auto 0;"></div>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="tab" onclick="filterMenu('starters', this)">Starters</button>
+    <button class="tab" onclick="filterMenu('mains', this)">Mains</button>
+    <button class="tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card" data-cat="starters">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Gỏi Cuốn</div>
+        <div class="menu-price">$8</div>
+      </div>
+      <div class="menu-item-desc">Fresh spring rolls with shrimp, vermicelli, mint, and lettuce. Served with peanut hoisin dipping sauce.</div>
+      <span class="menu-badge">Chef's Pick</span>
+    </div>
+    <div class="menu-card" data-cat="starters">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Chả Giò</div>
+        <div class="menu-price">$9</div>
+      </div>
+      <div class="menu-item-desc">Crispy fried spring rolls stuffed with pork, glass noodles, wood-ear mushrooms, and carrots.</div>
+    </div>
+    <div class="menu-card" data-cat="starters">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Bánh Xèo</div>
+        <div class="menu-price">$12</div>
+      </div>
+      <div class="menu-item-desc">Sizzling Vietnamese crepe with shrimp, pork belly, bean sprouts, and fresh herbs.</div>
+    </div>
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Phở Bò</div>
+        <div class="menu-price">$16</div>
+      </div>
+      <div class="menu-item-desc">Slow-simmered beef bone broth with rice noodles, tender beef slices, bean sprouts, and fresh herbs.</div>
+      <span class="menu-badge">Best Seller</span>
+    </div>
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Bún Bò Huế</div>
+        <div class="menu-price">$17</div>
+      </div>
+      <div class="menu-item-desc">Spicy lemongrass beef noodle soup from Huế, rich with lemongrass, shrimp paste, and oxtail.</div>
+    </div>
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Cơm Tấm</div>
+        <div class="menu-price">$15</div>
+      </div>
+      <div class="menu-item-desc">Broken rice with grilled pork chop, shredded pork skin, steamed egg meatloaf, and fish sauce.</div>
+    </div>
+    <div class="menu-card" data-cat="mains">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Bánh Mì Đặc Biệt</div>
+        <div class="menu-price">$11</div>
+      </div>
+      <div class="menu-item-desc">Crispy baguette with Vietnamese pâté, charcuterie, pickled daikon, jalapeño, and cilantro.</div>
+      <span class="menu-badge">Vegetarian Option</span>
+    </div>
+    <div class="menu-card" data-cat="drinks">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Cà Phê Sữa Đá</div>
+        <div class="menu-price">$5</div>
+      </div>
+      <div class="menu-item-desc">Vietnamese iced coffee brewed with a drip filter, sweetened with condensed milk over ice.</div>
+      <span class="menu-badge">House Favourite</span>
+    </div>
+    <div class="menu-card" data-cat="drinks">
+      <div class="menu-card-top">
+        <div class="menu-item-name">Sinh Tố Bơ</div>
+        <div class="menu-price">$6</div>
+      </div>
+      <div class="menu-item-desc">Creamy avocado smoothie blended with condensed milk — thick, sweet, and refreshing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header center">
+    <p class="section-label">Our Space & Food</p>
+    <h2 class="section-title">A Feast for <span>the Eyes</span></h2>
+    <div class="section-divider" style="margin: 1rem auto 0;"></div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍜</div>
+      <div class="gallery-overlay">Signature Phở</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🥢</div>
+      <div class="gallery-overlay">Fresh Rolls</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">☕</div>
+      <div class="gallery-overlay">Vietnamese Coffee</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🏮</div>
+      <div class="gallery-overlay">Our Ambiance</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌿</div>
+      <div class="gallery-overlay">Fresh Herbs</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservations">
+  <div class="res-container">
+    <div class="res-info">
+      <p class="section-label">Book a Table</p>
+      <h2 class="section-title">Reserve <span>Your Experience</span></h2>
+      <div class="section-divider"></div>
+      <p>Join us for an unforgettable Vietnamese dining experience. We welcome walk-ins, but reservations are recommended for weekends and evenings.</p>
+      <div class="res-details">
+        <div class="res-detail">
+          <div class="res-icon">📍</div>
+          <div class="res-detail-text">
+            <strong>Location</strong>
+            123 Pho Street, Little Saigon District
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-icon">🕐</div>
+          <div class="res-detail-text">
+            <strong>Hours</strong>
+            Mon–Fri: 11am–10pm &nbsp;|&nbsp; Sat–Sun: 10am–11pm
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-icon">📞</div>
+          <div class="res-detail-text">
+            <strong>Phone</strong>
+            (555) 123-4567
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="res-form" onsubmit="submitReservation(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Nguyen" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Tran" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" required />
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select required>
+            <option value="">Select time</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <select required>
+          <option value="">Number of guests</option>
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3–4 guests</option>
+          <option>5–6 guests</option>
+          <option>7+ guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea rows="3" placeholder="Dietary restrictions, special occasions..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; margin-top: 0.5rem;">Confirm Reservation</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Viet <span>Cuisine</span></div>
+      <p class="footer-tagline">Bringing the authentic flavors of Vietnam to your table — one bowl, one story at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservations">Reservations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Viet Cuisine. All rights reserved.</span>
+    <span>Crafted with ❤️ &amp; Phở</span>
+  </div>
+</footer>
+
+<script>
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Reservation submit
+  function submitReservation(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = '✓ Reservation Confirmed!';
+    btn.style.background = '#2ecc71';
+    setTimeout(() => {
+      btn.textContent = 'Confirm Reservation';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .about-copy, .about-visual, .gallery-item, .res-info, .res-form').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
